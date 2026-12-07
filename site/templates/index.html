@@ -58,6 +58,7 @@
 </div>
 <div class="zt__more">
 <span>この災害をもっと</span>
+{% if d.videos %}<a class="pillink" href="{{ url('saigai/' ~ d.公開用の名前 ~ '/') }}#video">▶ 動画 <span class="mono">{{ d.videos|length }}</span></a>{% endif %}
 <a class="pillink" href="{{ url('saigai/' ~ d.公開用の名前 ~ '/konkyo/') }}">根拠カード <span class="mono">{{ d.cards|length }}</span></a>
 <a class="pillink" href="{{ url('saigai/' ~ d.公開用の名前 ~ '/suuji/') }}">資料によって違う数字 <span class="mono">{{ d.n_nums }}</span></a>
 <a class="pillink" href="{{ url('saigai/' ~ d.公開用の名前 ~ '/shiryo/') }}">資料 <span class="mono">{{ d.sources|length }}</span></a>
@@ -81,6 +82,25 @@
 </ol>
 <p class="small mute" style="margin:12px 0 0">扱ってほしい災害があれば <a href="{{ url('teikyo/') }}?kind=request" style="color:var(--ink);font-weight:700">知らせる →</a></p>
 </section>
+
+{% if M.videos %}
+{% set v0 = M.videos[0] %}
+<section class="wrap sec" aria-labelledby="vh">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+<h2 class="h2" id="vh" style="margin:0">動画で見る</h2>
+<a href="https://www.youtube.com/@HagiiZ" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">YouTubeのチャンネル ↗</a>
+</div>
+<div class="vtop">
+{{ m.yt(v0, true) }}
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:15px;line-height:1.9;color:var(--text2)">HagiiZの防災士が、法律のきっかけになった災害を、一次資料から見直します。見たら、その災害の問いに答えてみてください。</p>
+{% set vd = (M.dis|selectattr('災害ID','in', v0.target.replace('，',',').replace('、',',').split(',')|map('trim')|list)|first) %}
+{% if vd and vd.qs %}<a class="btn btn--line" href="{{ url('toi/' ~ vd.qs[0].slug ~ '/') }}#kotaeru"><span>{{ vd.name }}の問いに答える</span><span aria-hidden="true">→</span></a>{% endif %}
+{% if M.videos|length > 1 %}<div class="ytgrid">{% for v in M.videos[1:3] %}{{ m.yt(v) }}{% endfor %}</div>{% endif %}
+</div>
+</div>
+</section>
+{% endif %}
 
 <section class="wrap sec">
 <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:16px">

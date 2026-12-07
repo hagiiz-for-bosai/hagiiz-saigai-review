@@ -12,7 +12,7 @@
 <p class="lead">この災害から生まれた問いが{{ d.qs|length }}件、答えを待っています。{% if law %}{{ (law.制定年|int) - (d.year|int) }}年後に、{{ law.法律名 }}ができました。{% endif %}</p>
 <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px">
 {% if d.qs %}<a class="btn btn--pink btn--big" href="{{ url('toi/' ~ d.qs[0].slug ~ '/') }}#kotaeru"><span>この災害の問いに答える</span><span aria-hidden="true">→</span></a>{% endif %}
-{% if law %}<a class="btn btn--big" href="{{ url('hou/' ~ law.公開用の名前 ~ '/') }}#video"><span>防災士の解説動画</span></a>{% endif %}
+{% if d.videos %}<a class="btn btn--big" href="#video"><span>▶ 動画で見る</span></a>{% elif law %}<a class="btn btn--big" href="{{ url('hou/' ~ law.公開用の名前 ~ '/') }}#video"><span>防災士の解説動画</span></a>{% endif %}
 </div>
 </div>
 <dl class="since" data-since="{{ d.発生年月日 }}">
@@ -24,8 +24,8 @@
 </div>
 </section>
 <div class="wrap">
+{{ m.videos(d.videos, 'この災害を動画で見る') }}
 {% if d.doc and d.doc.s.get('リード') %}<div class="lead prose" style="margin-top:32px">{{ d.doc.s['リード']|safe }}</div>{% endif %}
-{{ m.videos(d.videos, '防災士の解説') }}
 {{ m.docsec(d.doc, ['あのとき', 'なぜ被害が大きくなったか', 'その後に変わったこと'], 'この災害のこと') }}
 {% if d.note %}<div style="padding-top:12px">{{ m.note(d.note) }}</div>{% endif %}
 <section class="sec">
@@ -38,7 +38,7 @@
 {{ m.entry(url('saigai/' ~ d.公開用の名前 ~ '/ima/'), '被災した地域は、いま', '当時の町は、いまどの市町村か。防災の計画へ。', d.munis|length, '', '') }}
 {{ m.entry(url('saigai/' ~ d.公開用の名前 ~ '/shiryo/'), '資料', '報告書、論文、記録集、伝承碑。どこにあるか。', d.sources|length, '', '') }}
 {{ m.entry(url('manabu/'), '学ぶ', '防災士のレッスンで、根拠を深く知る。', (law.lessons|length if law else 0), '', '') }}
-{% if law %}{{ m.entry(url('hou/' ~ law.公開用の名前 ~ '/') ~ '#video', '防災士の解説動画', 'HagiiZの防災士が、この災害と' ~ law.法律名 ~ 'を語る。', '', '', '') }}{% endif %}
+{% if d.videos %}{{ m.entry('#video', '動画で見る', 'HagiiZの防災士が、この災害と法律を語る。', d.videos|length, '', '') }}{% elif law %}{{ m.entry(url('hou/' ~ law.公開用の名前 ~ '/') ~ '#video', '防災士の解説動画', 'HagiiZの防災士が、この災害と' ~ law.法律名 ~ 'を語る。', '', '', '') }}{% endif %}
 </div>
 </section>
 <section class="sec">
