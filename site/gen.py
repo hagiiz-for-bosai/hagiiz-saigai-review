@@ -113,11 +113,22 @@ def ids(s):
     return [x.strip() for x in re.split(r"[,、，\s]+", s or "") if x.strip()]
 
 
+def youtube_id(url):
+    m = re.search(r"(?:youtu\.be/|v=|embed/|shorts/|live/)([A-Za-z0-9_-]{11})", str(url or ""))
+    return m.group(1) if m else ""
+
+
 def youtube_embed(url):
-    if not url:
-        return ""
-    m = re.search(r"(?:youtu\.be/|v=|embed/|shorts/)([A-Za-z0-9_-]{11})", url)
-    return f"https://www.youtube-nocookie.com/embed/{m.group(1)}" if m else ""
+    y = youtube_id(url)
+    return f"https://www.youtube-nocookie.com/embed/{y}" if y else ""
+
+
+def video_item(v):
+    """動画シートの1行 → ページで使う形（サムネイルはYouTubeの画像をそのまま使う）"""
+    y = youtube_id(v.get("URL", ""))
+    return {"id": y, "embed": youtube_embed(v.get("URL", "")), "watch": f"https://www.youtube.com/watch?v={y}",
+            "thumb": f"https://i.ytimg.com/vi/{y}/hqdefault.jpg", "t": v.get("タイトル", ""),
+            "date": str(v.get("公開日", "") or "")[:10], "kind": v.get("種類", ""), "target": v.get("対象ID", "")}
 
 
 def num(v):
@@ -140,12 +151,18 @@ def build(D, B=None, preview=False):
             return None
         return {"s": x["sections"], "ch": x["chapters"], "draft": not ok}
 
+    # 動画：「動画」シートの行のうち、状態＝公開 で、URLがYouTubeのもの。対象IDの災害・法律・問いのページに出る
     videos = defaultdict(list)
+    videos_all = []
     for v in D.get("動画", []):
-        if v.get("状態") == "公開" and youtube_embed(v.get("URL", "")):
-            videos[v.get("対象ID", "")].append({"embed": youtube_embed(v["URL"]), "t": v.get("タイトル", ""), "date": v.get("公開日", "")})
+        if v.get("状態") == "公開" and youtube_id(v.get("URL", "")):
+            it = video_item(v)
+            for k in ids(v.get("対象ID", "")):   # 対象IDは「D001, L001」のように複数書ける
+                videos[k].append(it)
+            videos_all.append(it)
     for k in videos:
         videos[k].sort(key=lambda v: v["date"], reverse=True)
+    videos_all.sort(key=lambda v: v["date"], reverse=True)
 
     pub_src = [s for s in D["資料"] if s.get("公開", "する") != "しない"]
     S = {s["資料ID"]: s for s in pub_src}
@@ -170,7 +187,9 @@ def build(D, B=None, preview=False):
         l = dict(l)
         l["open"] = l.get("サイトの公開", "する") == "する"
         l["videos"] = videos.get(l["法律ID"], [])
-        l["embed"] = l["videos"][0]["embed"] if l["videos"] else youtube_embed(l.get("動画URL", ""))
+        if not l["videos"] and youtube_id(l.get("動画URL", "")):   # 前のやり方（法律シートの「動画URL」）も読む
+            l["videos"] = [video_item({"URL": l["動画URL"], "タイトル": l.get("法律名", "") + "の解説"})]
+        l["embed"] = l["videos"][0]["embed"] if l["videos"] else ""
         l["doc"] = doc(l["法律ID"])
         l["note"] = l.get("NoteのURL", "")
         laws.append(l)
@@ -326,7 +345,7 @@ def build(D, B=None, preview=False):
                 continue
             mu = pf["munis"].setdefault(code, {"name": m["今の自治体名"], "url": m.get("url", ""), "kind": m.get("kind", ""), "dis": []})
             mu["dis"].append(d)
-    M.update(dis=dis, laws=laws, pairs=pairs, qs=qs, cards=cards, sources=pub_src, prefs=prefs, phen=P,
+    M.update(videos=videos_all, dis=dis, laws=laws, pairs=pairs, qs=qs, cards=cards, sources=pub_src, prefs=prefs, phen=P,
              n_src_all=len(pub_src))
     return M
 
@@ -413,17 +432,17 @@ def main():
         write(b + "konkyo/index.html", "konkyo.html", title=d["name"] + "：根拠カード", nav="saigai", d=d)
         write(b + "ima/index.html", "ima.html", title=d["name"] + "：被災した地域は、いま", nav="saigai", d=d)
         write(b + "shiryo/index.html", "shiryo.html", title=d["name"] + "：資料", nav="saigai", d=d, items=d["sources"], kinds=d["kinds"])
-    write("hou/index.html", "hou_list.html", title="法律", nav="saigai")
+    write("hou/index.html", "hou_list.html", title="法律", nav="hou")
     for l in laws_open:
-        write(f"hou/{l['公開用の名前']}/index.html", "hou.html", title=l["法律名"], nav="saigai", l=l)
-    write("toi/index.html", "toi_list.html", title="未来への問い", nav="saigai")
+        write(f"hou/{l['公開用の名前']}/index.html", "hou.html", title=l["法律名"], nav="hou", l=l)
+    write("toi/index.html", "toi_list.html", title="未来への問い", nav="toi")
     cards_js = {k: {"t": v["t"]} for k, v in M["cards"].items()}
     for t in open_q:
         rel = [M["cards"][c] for c in t["cards"]]
         others = [c for c in M["cards"].values() if c["d"] == (t["d"] or {}).get("災害ID") and c["id"] not in t["cards"]]
-        write(f"toi/{t['slug']}/index.html", "toi.html", title=t["q"], nav="saigai", t=t, rel=rel, others=others,
+        write(f"toi/{t['slug']}/index.html", "toi.html", title=t["q"], nav="toi", t=t, rel=rel, others=others,
               cards_js=cards_js, og=f"og/{t['slug']}.png")
-    write("me/index.html", "me.html", title="わたしの答え", nav="")
+    write("me/index.html", "me.html", title="わたしの答え", nav="me")
     write("manabu/index.html", "manabu.html", title="学ぶ", nav="saigai", laws=laws_open)
     phen_open = {p["現象ID"]: p for d in dis_open for p in d["phen"]}
     for p in phen_open.values():
