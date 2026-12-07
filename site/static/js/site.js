@@ -75,6 +75,19 @@
   }
   tick(); setInterval(tick, 1000);
 
+  // ---------- 動画：サムネイルを押したら、その場でYouTubeを読みこんで再生 ----------
+  $$('[data-yt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-yt'); if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('data-yt-title') || '動画';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      b.replaceWith((function () { var w = document.createElement('div'); w.className = 'yt__play'; w.style.cursor = 'auto'; w.appendChild(f); return w; })());
+    }, { once: true });
+  });
+
   // ---------- 今日の問い（日本時間で1日ごとに入れかえる） ----------
   (function () {
     var box = $('#hz-today'); if (!box) return;
