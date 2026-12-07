@@ -185,7 +185,7 @@ a.zc:hover { color: var(--ink); background: var(--bg); }
 .qrow:hover { color: var(--ink); border-color: var(--ink); }
 .qrow[hidden] { display: none; }
 .qrow__top { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--mute); }
-.qrow__top .label { font-family: var(--sans); }
+.qrow__top .label { font-family: var(--sans); white-space: nowrap; flex: none; }
 .qrow__h { font-size: 13px; color: var(--mute); font-weight: 700; }
 .qrow__q { flex: 1; font-size: 17px; line-height: 1.7; font-weight: 700; }
 .qrow__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
@@ -434,6 +434,24 @@ a.muni__s { align-self: flex-start; font-weight: 700; padding: 1px 8px; border-r
 .lesson__h .mono { color: var(--mute); }
 .lesson__b { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
 .chapters { margin: 0; padding-left: 1.3em; font-size: 14px; color: var(--text2); }
+
+/* 動画（サムネイル→押すと再生） */
+.yt { margin: 0; }
+.yt__play { position: relative; display: block; width: 100%; padding: 0; border: none; border-radius: 14px; overflow: hidden; background: var(--ink); aspect-ratio: 16 / 9; cursor: pointer; }
+.yt__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.yt__play:hover .yt__img { transform: scale(1.02); }
+.yt__btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: var(--act); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.yt__btn svg { margin-left: 3px; }
+.yt--big .yt__btn { width: 76px; height: 76px; }
+.yt__play iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt__cap { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; }
+.yt__t { font-size: 15px; font-weight: 700; line-height: 1.6; }
+.yt--big .yt__t { font-size: 17px; }
+.yt__m { font-size: 13px; color: var(--mute); }
+.yt__m a { color: var(--ink); }
+.ytgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.vtop { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 859px) { .vtop { grid-template-columns: minmax(0, 1fr); } }
 
 /* 小物 */
 .toast { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 200; }
