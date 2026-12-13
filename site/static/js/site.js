@@ -219,14 +219,16 @@
   // ---------- 答えを描く ----------
   var CARDS = {};
   try { CARDS = JSON.parse(($('#hz-cards') || {}).textContent || '{}'); } catch (e) {}
-  function renderAnswer(a, mineIds, agreed) {
+  function renderAnswer(a, mineIds, agreed, firstId) {
     var box = el('article', 'ans' + (a.picked ? ' ans--picked' : ''));
     if (a.picked) box.appendChild(el('span', 'ans__picked', '防災士が採用'));
+    if (firstId && a.id === firstId) box.appendChild(el('span', 'ans__first', 'この課題に最初に向き合った人'));
     var who = el('div', 'ans__who');
     who.appendChild(el('span', 'ans__av', (a.name || '？').slice(0, 1)));
     var nm = el('span'); var n1 = el('span', 'ans__name', a.name || '名前なし');
     if (mineIds.indexOf(a.id) >= 0) n1.appendChild(el('span', 'ans__mine', 'あなた'));
-    nm.appendChild(n1); nm.appendChild(el('span', 'ans__role', a.role || '')); nm.style.display = 'flex'; nm.style.flexDirection = 'column';
+    nm.appendChild(n1); nm.appendChild(el('span', 'ans__role', a.role || ''));
+    if (a.ts) { var dt = new Date(a.ts); nm.appendChild(el('span', 'ans__date', dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日に記録')); } nm.style.display = 'flex'; nm.style.flexDirection = 'column';
     who.appendChild(nm);
     if (a.stance) who.appendChild(el('span', 'ans__stance', a.stance));
     box.appendChild(who);
@@ -267,9 +269,16 @@
     var agreed = store('hz-agree') || [];
     var paint = function (answers) {
       while (list.firstChild) list.removeChild(list.firstChild);
-      answers.forEach(function (a) { list.appendChild(renderAnswer(a, mineIds, agreed)); });
+      var firstId = null, firstTs = Infinity;
+      answers.forEach(function (a) { if (a.ts && a.ts < firstTs) { firstTs = a.ts; firstId = a.id; } });
+      answers.forEach(function (a) { list.appendChild(renderAnswer(a, mineIds, agreed, firstId)); });
       if (empty) empty.hidden = answers.length > 0;
       $$('[data-toi-count]').forEach(function (n) { n.textContent = answers.length; n.hidden = !answers.length; });
+      $$('[data-teigen]').forEach(function (b) {
+        var need = Number(b.getAttribute('data-n')) || 10, have = answers.length, t = $('[data-teigen-t]', b), bar = $('[data-teigen-bar]', b);
+        if (t) t.textContent = have >= need ? ('解決策が' + have + '件集まりました。提言にまとめて届けます。') : ('この課題の解決策が' + need + '件集まったら、提言にまとめて届けます。いま' + have + '件、あと' + (need - have) + '件です。');
+        if (bar) { bar.setAttribute('aria-valuenow', Math.min(have, need)); var i = bar.querySelector('i'); if (i) i.style.width = Math.min(100, have / need * 100) + '%'; }
+      });
       var roles = {}; answers.forEach(function (a) { roles[a.role] = 1; });
       $$('[data-toi-roles]').forEach(function (n) { n.textContent = Object.keys(roles).length; });
       $$('[data-toi-picked]').forEach(function (n) { n.textContent = answers.filter(function (a) { return a.picked; }).length; });
@@ -313,7 +322,7 @@
         if (msg) { errBox.textContent = msg; errBox.hidden = false; errBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         errBox.hidden = true;
         store('hz-name', { name: data.name, role: data.role });
-        var btn = $('[type="submit"]', form); btn.disabled = true; btn.textContent = '送っています…';
+        var btn = $('[type="submit"]', form); btn.disabled = true; btn.textContent = '記録しています…';
         var finish = function (id) {
           var rec = { id: id, toi: slug, answer: data.answer, proposal: data.proposal, cards: cards, stance: data.stance, name: data.name, role: data.role, ts: Date.now(), agree: 0 };
           var mine = store('hz-mine') || []; mine.push(rec); store('hz-mine', mine); mineIds.push(id); paintMineCount();
@@ -327,7 +336,7 @@
         };
         if (DEMO) { finish('local-' + Date.now().toString(36)); return; }
         api(null, data).then(function (r) { if (r && r.ok) finish(r.id); else throw new Error((r && r.error) || 'NG'); })
-          .catch(function (e) { btn.disabled = false; btn.textContent = '答えを送る'; errBox.textContent = '送れませんでした（' + e.message + '）。時間をおいてもう一度試してください。'; errBox.hidden = false; });
+          .catch(function (e) { btn.disabled = false; btn.textContent = '解決策を記録に残す'; errBox.textContent = '送れませんでした（' + e.message + '）。時間をおいてもう一度試してください。'; errBox.hidden = false; });
       });
       if (location.hash === '#kotaeru') setTimeout(function () { var f = $('#kotaeru'); if (f) f.scrollIntoView({ block: 'start' }); }, 200);
     }
@@ -388,7 +397,7 @@
         try { url = new URL(wrap.getAttribute('data-url') || '', location.href).href; } catch (e) {}
         var text = wrap.getAttribute('data-text') || document.title;
         var last = window.HZ_LAST;
-        if (last) text = (wrap.getAttribute('data-lead') || '過去の災害を教訓に、未来に託された問いに答えた') + '。「' + last.answer + '」 あなたならどう答える？';
+        if (last) text = (wrap.getAttribute('data-lead') || '過去の災害を教訓に、未来に託された課題の解決策を書いた') + '。「' + last.answer + '」 あなたならどう答える？';
         var open = function (u) { var a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
         if (app === 'x') return open('https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url));
         if (app === 'line') return open('https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url));
@@ -398,7 +407,7 @@
           return;
         }
         // Instagram・TikTok：画像を作って、共有メニューか保存
-        var info = { lead: wrap.getAttribute('data-lead') || '過去の災害を教訓に、未来に託された問いに答えた', question: wrap.getAttribute('data-question') || document.title, answer: last ? last.answer : (wrap.getAttribute('data-answer') || ''), cards: last ? last.cards.length : 0, name: last ? (last.name + '・' + last.role) : '', url: url, img: wrap.getAttribute('data-img') };
+        var info = { lead: wrap.getAttribute('data-lead') || '過去の災害を教訓に、未来に託された課題の解決策を書いた', question: wrap.getAttribute('data-question') || document.title, answer: last ? last.answer : (wrap.getAttribute('data-answer') || ''), cards: last ? last.cards.length : 0, name: last ? (last.name + '・' + last.role) : '', url: url, img: wrap.getAttribute('data-img') };
         btn.disabled = true;
         makeImage(info).then(function (r) {
           btn.disabled = false;
