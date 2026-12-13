@@ -9,32 +9,31 @@
 <section class="top">
 <div class="top__in">
 <div class="top__main">
-{% if fd %}<p class="top__hook" data-since="{{ fd.発生年月日 }}">{{ fd.name }}から <b data-y>{{ (today[:4]|int) - (fd.year|int) }}</b> 年。当時を覚えている人は、いま <b data-witness>–</b> 歳以上。</p>{% endif %}
-<h1 class="top__h1">過去の災害を教訓に、<br>未来に託された問いに答える。</h1>
-<p class="top__lead">{% if fd %}{{ fd.year }}年の{{ fd.name }}が残した{{ fd.qs|length }}の問いが、いまも答えを待っています。{% endif %}一次資料からつくった根拠カードを選んで、あなたの1文で答えてください。集まった答えは、防災士が次の動画で取り上げます。</p>
+<h1 class="top__h1">過去の災害を教訓に、<br>未来に託された課題を解決する。</h1>
+<p class="top__lead">{% if fd %}{{ fd.name }}から{{ (today[:4]|int) - (fd.year|int) }}年。そのとき残された{{ fd.qs|length }}の課題は、未解決のままです。{% endif %}解決されない課題は、次の災害で同じ被害をもたらします。過去を知り、共にこれからの日本を守りましょう。</p>
 <div class="top__cta">
-{% if q0 %}<a class="btn btn--pink btn--big" href="{{ url('toi/' ~ q0.slug ~ '/') }}#kotaeru" data-today-link><span>今日の問いに答える</span><span aria-hidden="true">→</span></a>{% endif %}
+{% if q0 %}<a class="btn btn--pink btn--big" href="{{ url('toi/' ~ q0.slug ~ '/') }}#kotaeru" data-today-link><span>今日の課題を解決する</span><span aria-hidden="true">→</span></a>{% endif %}
 <span class="small mute">5分・登録なし</span>
 <a class="jump" href="#zentai">全体図を見る ↓</a>
 </div>
 </div>
 <div class="can">
-<h2>ここでできること</h2>
+<h2>このサイトで得られること</h2>
 <ul>
-<li><a href="{{ url('toi/') }}"><span class="can__k">答える</span><span class="can__d">根拠を選んで1文。あなたの答えが、次の動画で取り上げられるかもしれない</span><span aria-hidden="true">→</span></a></li>
-<li><a href="{{ url('chiiki/') }}"><span class="can__k">見つける</span><span class="can__d">近くの大学の防災学生団体と、自分の町の防災の計画</span><span aria-hidden="true">→</span></a></li>
-{% if fd %}<li><a href="{{ url('saigai/' ~ fd.公開用の名前 ~ '/suuji/') }}"><span class="can__k">確かめる</span><span class="can__d">同じ被害でも、資料によって数字が違う。一次資料にあたる</span><span aria-hidden="true">→</span></a></li>{% endif %}
-<li><a href="{{ url('manabu/') }}"><span class="can__k">学ぶ</span><span class="can__d">防災士のレッスンで、根拠を深く知る</span><span aria-hidden="true">→</span></a></li>
+<li><a href="{{ url('toi/') }}"><span class="can__k">知る</span><span class="can__d"><b>解決されていない課題が、一覧でわかる。</b>{% if fd %}{{ fd.name }}と、そのあとできた法律から残った{{ fd.qs|length }}の課題を、国会の記録とともに。{% endif %}事業・研究・政策のテーマ探しに</span><span aria-hidden="true">→</span></a></li>
+{% if fd %}<li><a href="{{ url('saigai/' ~ fd.公開用の名前 ~ '/konkyo/') }}"><span class="can__k">使う</span><span class="can__d"><b>企画書や説明に使える、出典つきの資料が手に入る。</b>国会の議事録や公的な記録から抜き出し、出典を付けています。申請書・住民説明・提案書に引用できます</span><span aria-hidden="true">→</span></a></li>{% endif %}
+<li><a href="{{ url('chiiki/') }}"><span class="can__k">つながる</span><span class="can__d"><b>全国の防災団体・学生団体が、地図で見つかる。</b>地域ごとに、活動している団体を探せます。連携先・講師・協業先探しに</span><span aria-hidden="true">→</span></a></li>
+<li><a href="{{ url('toi/') }}"><span class="can__k">提言する</span><span class="can__d"><b>あなたの解決策が記録に残り、提言になる。</b>書いた1文は、名前・立場・日付とともに課題のページに残り、年に1回の記録集にまとめます。解決策が集まった課題から、提言にまとめて届けます。周りの防災関連の人と協働して、一緒に提言しましょう</span><span aria-hidden="true">→</span></a></li>
 </ul>
-<p class="can__who">防災を学ぶ学生・学生団体、地域で備える人、自治体の担当者のための場所です。</p>
+<p class="can__who">防災に関わる行政・自治体・企業・NPO・学生団体のための場所です。</p>
 </div>
 </div>
 </section>
 
 <section class="wrap zt" id="zentai">
 <h2 class="h2" style="font-size:28px;margin:0">全体図</h2>
-<p class="zt__lead">災害が法律を生み、その議論と教訓から問いが生まれました。1行が1つの災害です。気になるところを押して、そこから深く入れます。</p>
-<div class="zt__head" aria-hidden="true"><span>災害</span><span></span><span>そのあとできた法律</span><span></span><span>未来への問い</span><span></span><span>地域</span></div>
+<p class="zt__lead">災害が法律を生み、その議論と教訓から課題が生まれました。1行が1つの災害です。気になるところを押して、そこから深く入れます。</p>
+<div class="zt__head" aria-hidden="true"><span>災害</span><span></span><span>そのあとできた法律</span><span></span><span>未解決の課題</span><span></span><span>地域</span></div>
 <ol class="zt__list">
 {% for p in M.pairs %}
 {% if p.open %}
@@ -48,7 +47,7 @@
 <a class="zc" href="{{ url('hou/' ~ l.公開用の名前 ~ '/') }}"><span class="zc__y">{{ l.制定年 }}</span><span class="zc__n">{{ l.法律名 }}</span><span class="zc__s">国会での話し合い {{ l.timeline|length }}回 ・ 改正 {{ l.amends|length }}回</span><span class="zc__go">法律のページ →</span></a>
 <span class="zt__wire" aria-hidden="true"></span>
 <div class="zc zc--q">
-{% if qt %}<span class="mono small mute"><span data-today-label>今日の問い</span> ・ <span data-today-no>{{ qt.no }}</span></span>
+{% if qt %}<span class="mono small mute"><span data-today-label>今日の課題</span> ・ <span data-today-no>{{ qt.no }}</span></span>
 <span class="zc__q" data-today-q>{{ qt.q }}</span>
 <a class="btn btn--line" href="{{ url('toi/' ~ qt.slug ~ '/') }}#kotaeru" data-today-link style="min-height:48px"><span>答える</span><span aria-hidden="true">→</span></a>{% endif %}
 <span style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px"><a href="{{ url('toi/') }}" style="color:var(--ink)">教訓から {{ qk }}</a><a href="{{ url('hou/' ~ l.公開用の名前 ~ '/') }}#toi" style="color:var(--ink)">国会から {{ l.qs|length }}</a></span>
@@ -93,9 +92,9 @@
 <div class="vtop">
 {{ m.yt(v0, true) }}
 <div style="display:flex;flex-direction:column;gap:14px">
-<p style="margin:0;font-size:15px;line-height:1.9;color:var(--text2)">HagiiZの防災士が、法律のきっかけになった災害を、一次資料から見直します。見たら、その災害の問いに答えてみてください。</p>
+<p style="margin:0;font-size:15px;line-height:1.9;color:var(--text2)">HagiiZの防災士が、法律のきっかけになった災害を、一次資料から見直します。見たら、その災害の課題の解決策を書いてみてください。</p>
 {% set vd = (M.dis|selectattr('災害ID','in', v0.target.replace('，',',').replace('、',',').split(',')|map('trim')|list)|first) %}
-{% if vd and vd.qs %}<a class="btn btn--line" href="{{ url('toi/' ~ vd.qs[0].slug ~ '/') }}#kotaeru"><span>{{ vd.name }}の問いに答える</span><span aria-hidden="true">→</span></a>{% endif %}
+{% if vd and vd.qs %}<a class="btn btn--line" href="{{ url('toi/' ~ vd.qs[0].slug ~ '/') }}#kotaeru"><span>{{ vd.name }}の課題を解決する</span><span aria-hidden="true">→</span></a>{% endif %}
 {% if M.videos|length > 1 %}<div class="ytgrid">{% for v in M.videos[1:3] %}{{ m.yt(v) }}{% endfor %}</div>{% endif %}
 </div>
 </div>
@@ -104,7 +103,7 @@
 
 <section class="wrap sec">
 <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:16px">
-<h2 class="h2" style="margin:0">答えを待っている問い</h2>
+<h2 class="h2" style="margin:0">未解決の課題</h2>
 <a href="{{ url('toi/') }}" style="color:var(--ink);font-weight:700;min-height:44px;display:inline-flex;align-items:center">{{ M.qs|length }}件すべて見る →</a>
 </div>
 <div class="qlist">{% for t in M.qs[:3] %}{{ m.qrow(t, url) }}{% endfor %}</div>

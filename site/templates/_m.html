@@ -19,7 +19,7 @@
 
 {% macro qrow(t, url) %}
 <a class="qrow" href="{{ url('toi/' ~ t.slug ~ '/') }}" data-tags="{{ t.kind }},{{ t.tags|join(',') }}">
-<span class="qrow__top"><span>未来への問い {{ t.no }} ・ {{ t.h }}</span><span class="label">{{ '国会の議論から' if t.kind == '国会' else '災害の教訓から' }}</span></span>
+<span class="qrow__top"><span>未解決の課題 {{ t.no }} ・ {{ t.h }}</span><span class="label">{{ '国会の議論から' if t.kind == '国会' else '災害の教訓から' }}</span></span>
 <span class="qrow__q">{{ t.q }}</span>
 <span class="qrow__foot"><span data-count-wrap hidden>答え <span class="mono" data-count="{{ t.slug }}"></span></span><span data-count-empty>最初の答えを待っています</span><b>答える →</b></span>
 </a>

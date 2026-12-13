@@ -5,7 +5,7 @@
 <div class="wrap">
 <a class="crumb" href="{{ url('saigai/' ~ d.公開用の名前 ~ '/') }}">← {{ d.name }}</a>
 <h1 class="h1">根拠カード <span class="mono" style="font-weight:600">{{ d.cards|length }}</span> 枚</h1>
-<p class="qhead__then">未来への問いに答えるときに使うカードです。1枚ずつ、もとになった一次資料が付いています。</p>
+<p class="qhead__then">未解決の課題に答えるときに使うカードです。1枚ずつ、もとになった一次資料が付いています。</p>
 <input class="input" type="search" placeholder="カードをことばでさがす（例：避難所）" aria-label="カードをことばでさがす" data-search="#clist" style="margin-top:16px;max-width:560px">
 </div>
 </section>
@@ -16,7 +16,7 @@
 <span class="kcard__id">{{ c.id }}</span>
 <p class="kcard__t">{{ c.t }}</p>
 <span class="kcard__s">もとの資料：{{ m.evref(c) }}</span>
-{% if c.qs %}<span class="kcard__q"><span>使える問い</span>{% for t in c.qs %}<a href="{{ url('toi/' ~ t.slug ~ '/') }}">{{ t.h }}</a>{% endfor %}</span>{% endif %}
+{% if c.qs %}<span class="kcard__q"><span>使える課題</span>{% for t in c.qs %}<a href="{{ url('toi/' ~ t.slug ~ '/') }}">{{ t.h }}</a>{% endfor %}</span>{% endif %}
 </div>
 {% endfor %}
 </section>

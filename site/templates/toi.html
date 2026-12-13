@@ -6,9 +6,9 @@
 <div data-toi="{{ t.slug }}">
 <section class="qhead">
 <div class="wrap">
-<a class="crumb" href="{{ url('toi/') }}">← 未来への問い {{ M.qs|length }}件</a>
+<a class="crumb" href="{{ url('toi/') }}">← 未解決の課題 {{ M.qs|length }}件</a>
 <div style="display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-top:8px">
-<span class="mono small mute">未来への問い {{ t.no }} ・ {{ t.h }}</span>
+<span class="mono small mute">未解決の課題 {{ t.no }} ・ {{ t.h }}</span>
 <span class="label">{{ '国会の議論から' if t.kind == '国会' else '災害の教訓から' }}</span>
 {% if t.d %}<a class="small" style="color:var(--ink)" href="{{ url('saigai/' ~ t.d.公開用の名前 ~ '/') }}">{{ t.d.name }}（{{ t.d.year }}）</a>{% endif %}
 </div>
@@ -30,7 +30,7 @@
 <h3 class="step"><span><span class="step__n">1</span>根拠カードを選ぶ</span><span class="mono"><span data-pick-count>0</span> / 2</span></h3>
 <p class="small mute" style="margin:0">一次資料からつくったカードです。2枚まで選べます。</p>
 {% for c in rel %}
-<button type="button" class="pick" data-card="{{ c.id }}" aria-pressed="false"><span class="pick__box" aria-hidden="true"></span><span><span class="pick__t">{{ c.t }}</span><span class="pick__s"><span class="pick__rel">この問いの根拠</span> <span class="mono">{{ c.id }}</span>・{% for r in c.refs %}{{ r.t }}{% if not loop.last %}／{% endif %}{% endfor %}</span></span></button>
+<button type="button" class="pick" data-card="{{ c.id }}" aria-pressed="false"><span class="pick__box" aria-hidden="true"></span><span><span class="pick__t">{{ c.t }}</span><span class="pick__s"><span class="pick__rel">この課題の根拠</span> <span class="mono">{{ c.id }}</span>・{% for r in c.refs %}{{ r.t }}{% if not loop.last %}／{% endif %}{% endfor %}</span></span></button>
 {% endfor %}
 {% if others %}
 <details class="fold"><summary>ほかのカード {{ others|length }}枚を見る ＋</summary>
@@ -60,41 +60,42 @@
 {% for r in ['学生','住民','自治体の職員','防災の活動をしている','そのほか'] %}<button type="button" class="chip" data-v="{{ r }}" aria-pressed="false">{{ r }}</button>{% endfor %}
 </div>
 <p class="err" data-err hidden role="alert"></p>
-<button type="submit" class="btn btn--pink btn--big" style="margin-top:12px;width:100%"><span>答えを送る</span><span aria-hidden="true">→</span></button>
+<button type="submit" class="btn btn--pink btn--big" style="margin-top:12px;width:100%"><span>解決策を記録に残す</span><span aria-hidden="true">→</span></button>
 <p class="small mute" style="margin:0">だれかを名指しで責める書き込みは、知らせがあると隠れ、運営が確認します。連絡先は聞きません。<a href="{{ url('about/') }}#rule" style="color:var(--ink)">ルール</a></p>
 </form>
 
 <div data-done hidden>
-<div class="done"><span class="mono small">送りました</span><span class="done__t">あなたの答えが載りました。</span><span>このページの「みんなの答え」に並んでいます。</span></div>
+<div class="done"><span class="mono small">記録しました</span><span class="done__t">あなたの解決策が、この課題の記録に加わりました。</span><span>名前・立場・日付とともに、このページの「この課題に向き合った人たち」に残ります。年に1回の記録集に載り、解決策が集まったら提言にまとめて届けます。</span></div>
 <div class="sharecard">
 <span class="mono small mute">HagiiZ 災害レビュー</span>
-<span style="font-size:13px;font-weight:700">{{ t.d.name if t.d else '過去の災害' }}を教訓に、未来に託された問いに答えた</span>
+<span style="font-size:13px;font-weight:700">{{ t.d.name if t.d else '過去の災害' }}を教訓に、未来に託された課題の解決策を書いた</span>
 <span class="sharecard__q">{{ t.q }}</span>
 <span style="font-size:16px;font-weight:700;line-height:1.7">私の答え：<span data-share-answer></span></span>
 <span class="small mute">根拠 <span data-share-cards>0</span>枚・<span data-share-name></span></span>
 <span class="sharecard__stamp">回答ずみ</span>
 </div>
-<h3 class="h3">シェアして、ほかの人の答えを呼ぶ</h3>
-{{ m.sharebox((canonical if base else '') ~ '#kotaeru', t.q, asset('img/' ~ (t.d.img if t.d else 'typhoon') ~ '.jpg'), (t.d.name if t.d else '過去の災害') ~ 'を教訓に、未来に託された問いに答えた') }}
+<h3 class="h3">周りの防災関連の人に声をかけて、一緒に提言する</h3>
+{{ m.sharebox((canonical if base else '') ~ '#kotaeru', t.q, asset('img/' ~ (t.d.img if t.d else 'typhoon') ~ '.jpg'), (t.d.name if t.d else '過去の災害') ~ 'を教訓に、未来に託された課題の解決策を書いた') }}
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<a class="btn btn--pink" href="{{ url('toi/') }}"><span>次の問いに答える</span><span aria-hidden="true">→</span></a>
+<a class="btn btn--pink" href="{{ url('toi/') }}"><span>次の課題を解決する</span><span aria-hidden="true">→</span></a>
 <a class="btn" href="{{ url('me/') }}"><span>わたしの答えを見る</span><span aria-hidden="true">→</span></a>
 </div>
 </div>
 </section>
 
 <section class="sec">
-<h2 class="h2">みんなの答え <span class="mono" data-toi-count hidden></span></h2>
+<h2 class="h2">この課題に向き合った人たち <span class="mono" data-toi-count hidden></span></h2>
+{% set TN = cfg.teigen_n or 10 %}<div class="teigen" data-teigen data-n="{{ TN }}"><p class="teigen__t" data-teigen-t>この課題の解決策が{{ TN }}件集まったら、提言にまとめて届けます。</p><div class="progress" role="progressbar" aria-label="提言までに集まった解決策の数" aria-valuemin="0" aria-valuemax="{{ TN }}" data-teigen-bar><i></i></div><p class="small mute" style="margin:6px 0 0">書いた解決策は、年に1回の記録集にも名前つきで載ります。周りの防災関連の人と協働して、一緒に提言しましょう。</p></div>
 <div class="answers" data-answers aria-live="polite"></div>
-<div class="note" data-answers-empty><b>まだ答えがありません。</b><br>最初の答えは、次に来る人の「お手本」になります。</div>
+<div class="note" data-answers-empty><b>まだ書いた人はいません。</b><br>最初に書いた人は「最初の1人」として、この課題の記録に残ります。</div>
 </section>
 </div>
 
 <aside class="two__side">
-{{ m.docsec(t.doc, ['なぜ今も問いなのか', '考えるヒント']) }}
-{{ m.videos(t.videos, 'この問いを取り上げた動画') }}
+{{ m.docsec(t.doc, ['なぜ今も未解決なのか', '考えるヒント']) }}
+{{ m.videos(t.videos, 'この課題を取り上げた動画') }}
 {% if t.note %}{{ m.note(t.note) }}{% endif %}
-<nav aria-label="この問いについて">
+<nav aria-label="この課題について">
 {% if t.d %}<a class="linkrow" href="{{ url('saigai/' ~ t.d.公開用の名前 ~ '/konkyo/') }}"><span>根拠カードをすべて見る</span><span aria-hidden="true">→</span></a>{% endif %}
 <a class="linkrow" href="{{ url('manabu/') }}"><span>防災士のレッスンで深く知る</span><span aria-hidden="true">→</span></a>
 {% if t.d %}<a class="linkrow" href="{{ url('saigai/' ~ t.d.公開用の名前 ~ '/') }}"><span>{{ t.d.name }}のページ</span><span aria-hidden="true">→</span></a>{% endif %}

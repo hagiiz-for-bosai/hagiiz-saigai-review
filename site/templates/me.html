@@ -12,7 +12,7 @@
 <section class="sec" data-me-none>
 <div class="panel" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
 <div style="flex:1 1 360px"><h2 class="h2" style="margin:0">まだ答えていません</h2><p style="margin:8px 0 0;color:var(--text2)">最初の1問は5分ほど。根拠カードを選んで、1文で答えます。</p></div>
-<a class="btn btn--pink btn--big" href="{{ url('toi/') }}"><span>問いを選んで答える</span><span aria-hidden="true">→</span></a>
+<a class="btn btn--pink btn--big" href="{{ url('toi/') }}"><span>課題を選んで解決する</span><span aria-hidden="true">→</span></a>
 </div>
 </section>
 <section class="sec" data-me-some hidden>
@@ -21,23 +21,23 @@
 <p style="margin:0;font-size:17px">{{ M.qs|length }}問のうち <b class="mono" style="font-size:32px;font-weight:600" data-me-n>0</b> 問に答えました</p>
 <p style="margin:0;color:var(--text2)">使った根拠カード <b class="mono" data-me-cards>0</b>　防災士が採用 <b class="mono" data-me-picked>0</b></p>
 </div>
-<div class="progress" role="progressbar" aria-label="答えた問いの数" aria-valuemin="0" aria-valuemax="{{ M.qs|length }}" data-me-bar data-max="{{ M.qs|length }}"><i></i></div>
+<div class="progress" role="progressbar" aria-label="解決策を書いた課題の数" aria-valuemin="0" aria-valuemax="{{ M.qs|length }}" data-me-bar data-max="{{ M.qs|length }}"><i></i></div>
 </div>
 </section>
 <section class="sec">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px">
-<h2 class="h2" style="margin:0">未来への問い {{ M.qs|length }}</h2>
+<h2 class="h2" style="margin:0">未解決の課題 {{ M.qs|length }}</h2>
 <p class="legend" style="margin:0"><span><i></i>まだ</span><span><i class="k"></i>答えた ✓</span><span>★ 防災士が採用</span></p>
 </div>
 <div class="mygrid">
-{% for t in M.qs %}<a href="{{ url('toi/' ~ t.slug ~ '/') }}" data-me-toi="{{ t.slug }}" title="{{ t.q }}" aria-label="問い{{ t.no }}：{{ t.q }}"><span class="mono">{{ t.no }}</span><span>{{ t.h }}</span></a>{% endfor %}
+{% for t in M.qs %}<a href="{{ url('toi/' ~ t.slug ~ '/') }}" data-me-toi="{{ t.slug }}" title="{{ t.q }}" aria-label="課題{{ t.no }}：{{ t.q }}"><span class="mono">{{ t.no }}</span><span>{{ t.h }}</span></a>{% endfor %}
 </div>
 </section>
 <section class="sec">
 <h2 class="h2">出した答え</h2>
 <div class="qlist" data-me-list></div>
-<div class="note" data-me-empty>まだありません。答えると、ここに問いと自分の1文、使った根拠カードの数が並びます。</div>
-<a href="{{ url('toi/') }}" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--ink);font-weight:700">まだ答えていない問いを見る →</a>
+<div class="note" data-me-empty>まだありません。答えると、ここに課題と自分の1文、使った根拠カードの数が並びます。</div>
+<a href="{{ url('toi/') }}" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--ink);font-weight:700">まだ書いていない課題を見る →</a>
 <p class="small mute" style="margin:16px 0 0">答えはこの端末のブラウザに覚えています。別の端末や、閲覧の記録を消したあとは表示されません。</p>
 </section>
 </div>

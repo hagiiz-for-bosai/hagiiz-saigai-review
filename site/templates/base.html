@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {% set site = cfg.site_name or "HagiiZ 災害レビュー" %}
 <title>{% if title %}{{ title }}｜{% endif %}{{ site }}</title>
-<meta name="description" content="{{ desc or '過去の災害を教訓に、未来に託された問いに答える場所。法律と、そのきっかけになった災害を、一次資料から見直します。' }}">
+<meta name="description" content="{{ desc or '過去の災害を教訓に、未来に託された課題を解決する場所。法律と、そのきっかけになった災害を、一次資料から見直します。' }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site }}">
 <meta property="og:title" content="{% if title %}{{ title }}｜{% endif %}{{ site }}">
-<meta property="og:description" content="{{ desc or '過去の災害を教訓に、未来に託された問いに答える場所。' }}">
+<meta property="og:description" content="{{ desc or '過去の災害を教訓に、未来に託された課題を解決する場所。' }}">
 {% if base %}<meta property="og:url" content="{{ canonical }}"><link rel="canonical" href="{{ canonical }}">{% endif %}
 <meta property="og:image" content="{% if base %}{{ base }}/{{ og or 'og.png' }}{% else %}{{ url(og or 'og.png') }}{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/site.css') }}">
 <script id="hz-config" type="application/json">{{ {"api": api, "base": base} | tojson }}</script>
 {% block head %}{% endblock %}
@@ -24,7 +24,7 @@
 <body>
 <a class="skip" href="#main">本文へ</a>
 {% if demo %}<div class="demo">公開前の試作です。答えはこの端末だけに保存され、ほかの人には見えません。</div>{% endif %}
-{% set NAV = [('toi','問い','toi/'),('saigai','災害','saigai/'),('hou','法律','hou/'),('chiiki','地域','chiiki/')] %}
+{% set NAV = [('toi','課題','toi/'),('saigai','災害','saigai/'),('hou','法律','hou/'),('chiiki','地域','chiiki/')] %}
 <header class="hdr">
 <div class="hdr__in">
 <a class="logo" href="{{ url('') }}"{% if nav == 'board' %} aria-current="page"{% endif %} aria-label="HagiiZ 災害レビュー 全体図へ"><span class="logo__by">HagiiZ</span><span class="logo__name">災害レビュー</span></a>

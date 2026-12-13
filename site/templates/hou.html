@@ -14,7 +14,7 @@
 <div><dt>その後の改正</dt><dd>{{ l.amends|length }}回</dd></div>
 </dl>
 <nav class="intab" aria-label="このページの中">
-<a href="#video">解説</a>{% if l.qs %}<a href="#toi">国会から生まれた問い {{ l.qs|length }}</a>{% endif %}<a href="#kokkai">国会での話し合い {{ l.timeline|length }}</a><a href="#kaisei">改正 {{ l.amends|length }}</a>{% if l.sources %}<a href="#shiryo">資料 {{ l.sources|length }}</a>{% endif %}
+<a href="#video">解説</a>{% if l.qs %}<a href="#toi">国会から生まれた課題 {{ l.qs|length }}</a>{% endif %}<a href="#kokkai">国会での話し合い {{ l.timeline|length }}</a><a href="#kaisei">改正 {{ l.amends|length }}</a>{% if l.sources %}<a href="#shiryo">資料 {{ l.sources|length }}</a>{% endif %}
 </nav>
 </div>
 </section>
@@ -35,7 +35,7 @@
 {% if l.note %}<div style="padding-top:12px">{{ m.note(l.note) }}</div>{% endif %}
 {% if l.qs %}
 <section class="sec" id="toi">
-<h2 class="h2">この法律をつくった国会から生まれた問い</h2>
+<h2 class="h2">この法律をつくった国会から生まれた課題</h2>
 <div class="qlist">{% for t in l.qs %}{{ m.qrow(t, url) }}{% endfor %}</div>
 </section>
 {% endif %}

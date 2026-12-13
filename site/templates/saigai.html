@@ -9,9 +9,9 @@
 <div>
 <div class="dhead__meta"><span>FILE / {{ d.発生年月日|replace('-', '.') }} / {{ d.種類 }}</span><span class="label" style="border-color:var(--ink);color:var(--ink);font-family:var(--sans)">公開中</span></div>
 <h1 class="dhead__name">{{ d.name }}</h1>
-<p class="lead">この災害から生まれた問いが{{ d.qs|length }}件、答えを待っています。{% if law %}{{ (law.制定年|int) - (d.year|int) }}年後に、{{ law.法律名 }}ができました。{% endif %}</p>
+<p class="lead">この災害から生まれた課題が{{ d.qs|length }}件、未解決のままです。{% if law %}{{ (law.制定年|int) - (d.year|int) }}年後に、{{ law.法律名 }}ができました。{% endif %}</p>
 <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px">
-{% if d.qs %}<a class="btn btn--pink btn--big" href="{{ url('toi/' ~ d.qs[0].slug ~ '/') }}#kotaeru"><span>この災害の問いに答える</span><span aria-hidden="true">→</span></a>{% endif %}
+{% if d.qs %}<a class="btn btn--pink btn--big" href="{{ url('toi/' ~ d.qs[0].slug ~ '/') }}#kotaeru"><span>この災害の課題を解決する</span><span aria-hidden="true">→</span></a>{% endif %}
 {% if d.videos %}<a class="btn btn--big" href="#video"><span>▶ 動画で見る</span></a>{% elif law %}<a class="btn btn--big" href="{{ url('hou/' ~ law.公開用の名前 ~ '/') }}#video"><span>防災士の解説動画</span></a>{% endif %}
 </div>
 </div>
@@ -31,7 +31,7 @@
 <section class="sec">
 <h2 class="h2">この災害を、8つの入口から</h2>
 <div class="cards cards--entry">
-{{ m.entry(url('toi/'), '未来への問い', '答えを待っている問い。根拠を選んで答える。', d.qs|length, '', '') }}
+{{ m.entry(url('toi/'), '未解決の課題', '根拠を選んで答える。', d.qs|length, '', '') }}
 {{ m.entry(url('saigai/' ~ d.公開用の名前 ~ '/konkyo/'), '根拠カード', '答えるときに使う、一次資料からつくったカード。', d.cards|length, '', '') }}
 {{ m.entry(url('saigai/' ~ d.公開用の名前 ~ '/suuji/'), '資料によって違う数字', '同じ被害でも、資料によって数字が違う。', d.n_nums, '', '') }}
 {% if law %}{{ m.entry(url('hou/' ~ law.公開用の名前 ~ '/') ~ '#kokkai', '国会での話し合い', law.法律名 ~ 'ができるまで。', law.timeline|length, '', '') }}{% endif %}
@@ -43,7 +43,7 @@
 </section>
 <section class="sec">
 <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:16px">
-<h2 class="h2" style="margin:0">答えを待っている問い</h2>
+<h2 class="h2" style="margin:0">未解決の課題</h2>
 <a href="{{ url('toi/') }}" style="color:var(--ink);font-weight:700">{{ d.qs|length }}件すべて見る →</a>
 </div>
 <div class="qlist">{% for t in d.qs[:3] %}{{ m.qrow(t, url) }}{% endfor %}</div>

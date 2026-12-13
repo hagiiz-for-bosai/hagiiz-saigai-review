@@ -30,7 +30,7 @@
 {% endfor %}
 <section class="sec">
 {% set nq = (M.qs|selectattr('slug','equalto','awanai-suuji')|first) %}
-<a class="btn btn--pink" href="{{ url('toi/' ~ nq.slug ~ '/' if nq else 'toi/') }}"><span>{{ '「' ~ nq.h ~ '」の問いに答える' if nq else '数字の違いから生まれた問いに答える' }}</span><span class="mono">→</span></a>
+<a class="btn btn--pink" href="{{ url('toi/' ~ nq.slug ~ '/' if nq else 'toi/') }}"><span>{{ '「' ~ nq.h ~ '」の課題を解決する' if nq else '数字の違いから生まれた課題を解決する' }}</span><span class="mono">→</span></a>
 </section>
 </div>
 {% endblock %}
