@@ -113,6 +113,19 @@ def ids(s):
     return [x.strip() for x in re.split(r"[,、，\s]+", s or "") if x.strip()]
 
 
+_ASSET_VER = {}
+def asset_ver(p):
+    """CSS・JSの中身が変わったらURLも変わるようにして、古いキャッシュが残らないようにする。"""
+    if p not in _ASSET_VER:
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", p)
+        try:
+            import hashlib
+            _ASSET_VER[p] = "?v=" + hashlib.md5(open(f, "rb").read()).hexdigest()[:8]
+        except OSError:
+            _ASSET_VER[p] = ""
+    return _ASSET_VER[p]
+
+
 def youtube_id(url):
     m = re.search(r"(?:youtu\.be/|v=|embed/|shorts/|live/)([A-Za-z0-9_-]{11})", str(url or ""))
     return m.group(1) if m else ""
@@ -404,7 +417,7 @@ def main():
             return (r + p) if (r + p) else "./"
 
         def asset(p):
-            return r + "static/" + p
+            return r + "static/" + p + asset_ver(p)
         canonical = base + "/" + (path[:-10] if path.endswith("index.html") else path)
         html = env.get_template(tpl).render(url=url, asset=asset, cfg=cfg, api=api, demo=not api, canonical=canonical,
                                             base=base, today=date.today().isoformat(), M=M, **kw)
@@ -435,7 +448,7 @@ def main():
     write("hou/index.html", "hou_list.html", title="法律", nav="hou")
     for l in laws_open:
         write(f"hou/{l['公開用の名前']}/index.html", "hou.html", title=l["法律名"], nav="hou", l=l)
-    write("toi/index.html", "toi_list.html", title="未来への問い", nav="toi")
+    write("toi/index.html", "toi_list.html", title="未解決の課題", nav="toi")
     cards_js = {k: {"t": v["t"]} for k, v in M["cards"].items()}
     for t in open_q:
         rel = [M["cards"][c] for c in t["cards"]]

@@ -80,9 +80,9 @@ def card(path, label, text, sub, img_path):
 
 def make_all(out, M, imgdir):
     os.makedirs(os.path.join(out, "og"), exist_ok=True)
-    card(os.path.join(out, "og.png"), "未来への問い " + str(len(M["qs"])) + "件",
-         "過去の災害を教訓に、未来に託された問いに答える。", "根拠カードを選んで、1文で答える →", os.path.join(imgdir, "typhoon.jpg"))
+    card(os.path.join(out, "og.png"), "未解決の課題 " + str(len(M["qs"])) + "件",
+         "過去の災害を教訓に、未来に託された課題を解決する。", "根拠カードを選んで、1文で解決策を書く →", os.path.join(imgdir, "typhoon.jpg"))
     for t in M["qs"]:
         img = os.path.join(imgdir, ((t.get("d") or {}).get("img") or "typhoon") + ".jpg")
-        label = "未来への問い " + t["no"]
+        label = "未解決の課題 " + t["no"]
         card(os.path.join(out, "og", t["slug"] + ".png"), label, t["q"], "あなたなら、どう答える？ →", img)
