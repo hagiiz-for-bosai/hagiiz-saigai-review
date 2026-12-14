@@ -113,6 +113,12 @@ def ids(s):
     return [x.strip() for x in re.split(r"[,、，\s]+", s or "") if x.strip()]
 
 
+# AIの会社のロボット（robots.txt と worker.js の両方で使う名前）
+AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Claude-Web", "anthropic-ai",
+           "Google-Extended", "Google-CloudVertexBot", "Gemini-Deep-Research", "Applebot-Extended", "PerplexityBot", "Perplexity-User",
+           "CCBot", "Bytespider", "meta-externalagent", "meta-externalfetcher", "FacebookBot", "Amazonbot", "cohere-ai", "cohere-training-data-crawler",
+           "MistralAI-User", "DuckAssistBot", "YouBot", "Diffbot", "ImagesiftBot", "Omgilibot", "Timpibot", "PetalBot", "AI2Bot", "Ai2Bot-Dolma"]
+
 _ASSET_VER = {}
 def asset_ver(p):
     """CSS・JSの中身が変わったらURLも変わるようにして、古いキャッシュが残らないようにする。"""
@@ -473,8 +479,10 @@ def main():
     write("404.html", "404.html", absolute=True, title="ページが見つかりません", nav="")
 
     # robots.txt・sitemap・Cloudflare Pagesのヘッダー
-    bots = ["GPTBot", "ChatGPT-User", "Google-Extended", "CCBot", "ClaudeBot", "anthropic-ai", "PerplexityBot", "Bytespider", "Applebot-Extended", "meta-externalagent"]
-    robots = "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\n"
+    # 論文の公開まで、AIの学習・検索・回答のための取り込みをすべて断る（2026-12-14 本人の決定）。
+    # 実際に止めるのは site/worker.js。ここは「お願い」の表示。
+    bots = AI_BOTS
+    robots = "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in bots) + "User-agent: *\nDisallow: /static/data/\nAllow: /\n"
     if base:
         robots += f"\nSitemap: {base}/sitemap.xml\n"
     open(os.path.join(out, "robots.txt"), "w").write(robots)
