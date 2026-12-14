@@ -1,8 +1,11 @@
 {
   "name": "resilience",
   "compatibility_date": "2026-11-01",
+  "main": "site/worker.js",
   "assets": {
     "directory": "./out_site",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   }
 }
