@@ -9,7 +9,7 @@
 <section class="top">
 <div class="top__in">
 <div class="top__main">
-<h1 class="top__h1">過去の災害を教訓に、<br>未来に託された課題を解決する。</h1>
+<h1 class="top__h1">過去の<wbr>災害を<wbr>教訓に、<br>未来に<wbr>託された<wbr>課題を<wbr>解決する。</h1>
 <p class="top__lead">{% if fd %}{{ fd.name }}から{{ (today[:4]|int) - (fd.year|int) }}年。そのとき残された{{ fd.qs|length }}の課題は、未解決のままです。{% endif %}解決されない課題は、次の災害で同じ被害をもたらします。過去を知り、共にこれからの日本を守りましょう。</p>
 <div class="top__cta">
 {% if q0 %}<a class="btn btn--pink btn--big" href="{{ url('toi/' ~ q0.slug ~ '/') }}#kotaeru" data-today-link><span>今日の課題を解決する</span><span aria-hidden="true">→</span></a>{% endif %}
