@@ -492,3 +492,4 @@ a.muni__s { align-self: flex-start; font-weight: 700; padding: 1px 8px; border-r
 .teigen__t { margin: 0 0 10px; font-weight: 700; color: var(--fact-deep); }
 .teigen .progress { margin-top: 0; background: #fff; }
 .teigen .progress i { background: var(--fact-deep); }
+.top__h1 { word-break: keep-all; overflow-wrap: anywhere; }
