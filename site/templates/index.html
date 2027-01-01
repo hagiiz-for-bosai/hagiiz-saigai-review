@@ -72,7 +72,7 @@
 <span class="zt__wire zt__wire--soon" aria-hidden="true"></span>
 <div class="zc zc--soon"><span class="zc__y">{{ p.l.制定年 }}</span><span class="zc__n">{{ p.l.法律名 }}</span></div>
 <span class="zt__wire zt__wire--soon" aria-hidden="true"></span>
-<div class="zt__soon">準備中</div>
+{% if p.d.videos %}<a class="zt__soon" href="{{ p.d.videos[0].watch }}" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline">▶ 動画を見る（ページは準備中）</a>{% else %}<div class="zt__soon">準備中</div>{% endif %}
 <span class="zt__gap"></span><span class="zt__gap"></span>
 </div>
 </li>

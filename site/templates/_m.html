@@ -69,15 +69,19 @@
 <img class="yt__img" src="{{ v.thumb }}" alt="" loading="lazy" width="480" height="360">
 <span class="yt__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
 </button>
-<figcaption class="yt__cap"><span class="yt__t">{{ v.t }}</span><span class="yt__m">{% if v.date %}<span class="mono">{{ v.date|replace('-', '.') }}</span>　{% endif %}<a href="{{ v.watch }}" target="_blank" rel="noopener">YouTubeで見る ↗</a></span></figcaption>
+<figcaption class="yt__cap">{% if v.kind == '特集' %}<span class="label" style="margin-bottom:4px;display:inline-block">特集</span>{% endif %}<span class="yt__t">{{ v.t }}</span><span class="yt__m">{% if v.date %}<span class="mono">{{ v.date|replace('-', '.') }}</span>　{% endif %}<a href="{{ v.watch }}" target="_blank" rel="noopener">YouTubeで見る ↗</a></span></figcaption>
 </figure>
 {% endmacro %}
 
 {% macro videos(vs, title) %}{% if vs %}
 <section class="sec" id="video">
 <h2 class="h2">{{ title }}</h2>
-{{ yt(vs[0], true) }}
-{% if vs|length > 1 %}<div class="ytgrid" style="margin-top:16px">{% for v in vs[1:] %}{{ yt(v) }}{% endfor %}</div>{% endif %}
+{% set main = vs|rejectattr('kind', 'equalto', '特集')|list %}{% set sp = vs|selectattr('kind', 'equalto', '特集')|list %}
+{% if main %}{{ yt(main[0], true) }}
+{% if main|length > 1 %}<div class="ytgrid" style="margin-top:16px">{% for v in main[1:] %}{{ yt(v) }}{% endfor %}</div>{% endif %}{% endif %}
+{% if sp %}<h3 class="h3" style="margin-top:24px">特集回</h3>
+{% if not main %}{{ yt(sp[0], true) }}{% set sp = sp[1:] %}{% endif %}
+{% if sp %}<div class="ytgrid" style="margin-top:12px">{% for v in sp %}{{ yt(v) }}{% endfor %}</div>{% endif %}{% endif %}
 </section>{% endif %}{% endmacro %}
 
 {% macro note(u) %}{% if u %}<a class="linkrow" href="{{ u }}" target="_blank" rel="noopener"><span>Noteで読む</span><span class="mono">↗</span></a>{% endif %}{% endmacro %}
