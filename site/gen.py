@@ -180,7 +180,9 @@ def build(D, B=None, preview=False):
                 videos[k].append(it)
             videos_all.append(it)
     for k in videos:
+        # 本編（災害レビューなど）を先に、種類＝特集 の回はその下に。それぞれ新しい順
         videos[k].sort(key=lambda v: v["date"], reverse=True)
+        videos[k].sort(key=lambda v: v["kind"] == "特集")
     videos_all.sort(key=lambda v: v["date"], reverse=True)
 
     pub_src = [s for s in D["資料"] if s.get("公開", "する") != "しない"]
